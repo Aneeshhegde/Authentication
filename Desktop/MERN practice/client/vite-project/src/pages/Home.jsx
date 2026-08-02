@@ -19,6 +19,7 @@ function Home() {
       className="home"
       style={{
         backgroundImage: `url(${background})`,
+        backgroundColor: "#101522",
         position: "relative",
       }}
     >
