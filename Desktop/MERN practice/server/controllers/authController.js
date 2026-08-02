@@ -4,31 +4,56 @@ const jwt = require("jsonwebtoken");
 const nodemailer = require("nodemailer");
 
 const createTransporter = () => {
-  const { SMTP_HOST, SMTP_PORT, SMTP_USER, SMTP_PASS, SMTP_SECURE } = process.env;
+  const {
+    SMTP_HOST,
+    SMTP_PORT,
+    SMTP_USER,
+    SMTP_PASS,
+    SMTP_SECURE,
+    SMTP_SERVICE,
+  } = process.env;
 
-  if (!SMTP_HOST || !SMTP_PORT || !SMTP_USER || !SMTP_PASS) {
+  const useGmailService = SMTP_SERVICE === "gmail" || SMTP_HOST === "smtp.gmail.com";
+
+  if (!SMTP_USER || !SMTP_PASS) {
+    return null;
+  }
+
+  if (!useGmailService && (!SMTP_HOST || !SMTP_PORT)) {
     return null;
   }
 
   const port = Number(SMTP_PORT);
   const secure = SMTP_SECURE === "true" || port === 465;
 
-  return nodemailer.createTransport({
-    host: SMTP_HOST,
-    port,
-    secure,
+  const transporterConfig = {
     family: 4,
-    requireTLS: !secure,
-    connectionTimeout: 15000,
-    greetingTimeout: 15000,
-    socketTimeout: 15000,
-    tls: {
-      minVersion: "TLSv1.2",
-    },
     auth: {
       user: SMTP_USER,
       pass: SMTP_PASS,
     },
+    tls: {
+      rejectUnauthorized: false,
+      minVersion: "TLSv1.2",
+    },
+  };
+
+  if (useGmailService) {
+    return nodemailer.createTransport({
+      ...transporterConfig,
+      service: "gmail",
+    });
+  }
+
+  return nodemailer.createTransport({
+    host: SMTP_HOST,
+    port,
+    secure,
+    requireTLS: !secure,
+    connectionTimeout: 15000,
+    greetingTimeout: 15000,
+    socketTimeout: 15000,
+    ...transporterConfig,
   });
 };
 
