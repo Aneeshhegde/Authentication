@@ -16,12 +16,17 @@ function Login() {
 
   const handleChange = (e) => {
     const { name, value } = e.target;
-    setFormData((prev) => ({ ...prev, [name]: value }));
+    const fieldName = name === "loginEmail" ? "email" : name === "loginPassword" ? "password" : name;
+    setFormData((prev) => ({ ...prev, [fieldName]: value }));
   };
 
   const handleResetChange = (e) => {
     const { name, value } = e.target;
-    setResetData((prev) => ({ ...prev, [name]: value }));
+    const fieldName =
+      name === "resetEmail" || name === "verifyEmail" || name === "resetEmailFinal"
+        ? "email"
+        : name;
+    setResetData((prev) => ({ ...prev, [fieldName]: value }));
   };
 
   const handleSubmit = async (e) => {
@@ -169,22 +174,26 @@ function Login() {
             <>
               <h2>Login</h2>
 
-              <form onSubmit={handleSubmit}>
+              <form onSubmit={handleSubmit} autoComplete="off">
                 <input
                   type="email"
-                  name="email"
+                  name="loginEmail"
                   placeholder="Email"
                   value={formData.email}
                   onChange={handleChange}
+                  autoComplete="off"
+                  spellCheck={false}
                   required
                 />
 
                 <input
                   type="password"
-                  name="password"
+                  name="loginPassword"
                   placeholder="Password"
                   value={formData.password}
                   onChange={handleChange}
+                  autoComplete="new-password"
+                  spellCheck={false}
                   required
                 />
 
@@ -206,13 +215,15 @@ function Login() {
             <>
               <h2>Forgot Password</h2>
 
-              <form onSubmit={handleForgotPassword}>
+              <form onSubmit={handleForgotPassword} autoComplete="off">
                 <input
                   type="email"
-                  name="email"
+                  name="resetEmail"
                   placeholder="Enter your email"
                   value={resetData.email}
                   onChange={handleResetChange}
+                  autoComplete="off"
+                  spellCheck={false}
                   required
                 />
 
@@ -234,13 +245,15 @@ function Login() {
             <>
               <h2>Verify OTP</h2>
 
-              <form onSubmit={handleVerifyOtp}>
+              <form onSubmit={handleVerifyOtp} autoComplete="off">
                 <input
                   type="email"
-                  name="email"
+                  name="verifyEmail"
                   placeholder="Email"
                   value={resetData.email}
                   onChange={handleResetChange}
+                  autoComplete="off"
+                  spellCheck={false}
                   required
                 />
 
@@ -250,6 +263,8 @@ function Login() {
                   placeholder="Enter 6-digit OTP"
                   value={resetData.otp}
                   onChange={handleResetChange}
+                  autoComplete="off"
+                  inputMode="numeric"
                   required
                 />
 
@@ -271,13 +286,15 @@ function Login() {
             <>
               <h2>Reset Password</h2>
 
-              <form onSubmit={handleResetPassword}>
+              <form onSubmit={handleResetPassword} autoComplete="off">
                 <input
                   type="email"
-                  name="email"
+                  name="resetEmailFinal"
                   placeholder="Email"
                   value={resetData.email}
                   onChange={handleResetChange}
+                  autoComplete="off"
+                  spellCheck={false}
                   required
                 />
 
@@ -287,6 +304,8 @@ function Login() {
                   placeholder="OTP"
                   value={resetData.otp}
                   onChange={handleResetChange}
+                  autoComplete="off"
+                  inputMode="numeric"
                   required
                 />
 
@@ -296,6 +315,8 @@ function Login() {
                   placeholder="New Password"
                   value={resetData.password}
                   onChange={handleResetChange}
+                  autoComplete="new-password"
+                  spellCheck={false}
                   required
                 />
 

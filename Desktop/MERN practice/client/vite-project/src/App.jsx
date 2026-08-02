@@ -10,10 +10,17 @@ import IntroVideo from "./components/IntroVideo";
 import "./App.css";
 
 function App() {
-  const [showVideo, setShowVideo] = useState(true);
+  const [showVideo, setShowVideo] = useState(() => {
+    return localStorage.getItem("introVideoSeen") !== "true";
+  });
+
+  const handleFinishIntro = () => {
+    localStorage.setItem("introVideoSeen", "true");
+    setShowVideo(false);
+  };
 
   if (showVideo) {
-    return <IntroVideo onFinish={() => setShowVideo(false)} />;
+    return <IntroVideo onFinish={handleFinishIntro} />;
   }
 
   return (

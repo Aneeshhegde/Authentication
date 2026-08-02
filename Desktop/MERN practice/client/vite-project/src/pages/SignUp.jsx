@@ -51,13 +51,15 @@ function Signup() {
         <div className="card">
           <h2>Create Account</h2>
 
-          <form onSubmit={handleSubmit}>
+          <form onSubmit={handleSubmit} autoComplete="off">
             <input
               type="text"
               name="name"
               placeholder="Name"
               value={formData.name}
               onChange={handleChange}
+              autoComplete="off"
+              spellCheck={false}
               required
             />
 
@@ -67,6 +69,8 @@ function Signup() {
               placeholder="Email"
               value={formData.email}
               onChange={handleChange}
+              autoComplete="off"
+              spellCheck={false}
               required
             />
 
@@ -76,6 +80,8 @@ function Signup() {
               placeholder="Password"
               value={formData.password}
               onChange={handleChange}
+              autoComplete="new-password"
+              spellCheck={false}
               required
             />
 
