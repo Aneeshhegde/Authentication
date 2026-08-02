@@ -4,18 +4,24 @@ const jwt = require("jsonwebtoken");
 const nodemailer = require("nodemailer");
 
 const createTransporter = () => {
-  const { SMTP_HOST, SMTP_PORT, SMTP_USER, SMTP_PASS, SMTP_FROM } = process.env;
+  const { SMTP_HOST, SMTP_PORT, SMTP_USER, SMTP_PASS, SMTP_SECURE } = process.env;
 
   if (!SMTP_HOST || !SMTP_PORT || !SMTP_USER || !SMTP_PASS) {
     return null;
   }
 
+  const port = Number(SMTP_PORT);
+  const secure = SMTP_SECURE === "true" || port === 465;
+
   return nodemailer.createTransport({
     host: SMTP_HOST,
-    port: Number(SMTP_PORT),
-    secure: Number(SMTP_PORT) === 465,
+    port,
+    secure,
     family: 4,
-    requireTLS: Number(SMTP_PORT) === 587,
+    requireTLS: !secure,
+    connectionTimeout: 15000,
+    greetingTimeout: 15000,
+    socketTimeout: 15000,
     tls: {
       minVersion: "TLSv1.2",
     },
