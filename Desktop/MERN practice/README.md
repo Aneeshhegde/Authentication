@@ -33,6 +33,14 @@ npm install
 npm start
 ```
 
+## Deploy Frontend on Netlify
+
+- Base directory: `client/vite-project`
+- Build command: `npm run build`
+- Publish directory: `dist`
+- Environment variable: `VITE_API_URL=https://authentication-fmt2.onrender.com`
+
+The frontend uses `VITE_API_URL` for all API calls.
 ### Client
 
 1. Install dependencies:
