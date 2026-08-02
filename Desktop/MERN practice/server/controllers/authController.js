@@ -14,6 +14,11 @@ const createTransporter = () => {
     host: SMTP_HOST,
     port: Number(SMTP_PORT),
     secure: Number(SMTP_PORT) === 465,
+    family: 4,
+    requireTLS: Number(SMTP_PORT) === 587,
+    tls: {
+      minVersion: "TLSv1.2",
+    },
     auth: {
       user: SMTP_USER,
       pass: SMTP_PASS,
@@ -155,13 +160,19 @@ const forgotPassword = async (req, res) => {
       });
     }
 
-    await transporter.sendMail({
-      from: process.env.SMTP_FROM || process.env.SMTP_USER,
-      to: user.email,
-      subject: "Your password reset OTP",
-      text: `Your OTP for password reset is ${otp}. It expires in 5 minutes.`,
-      html: `<p>Your OTP for password reset is <strong>${otp}</strong>.</p><p>It expires in 5 minutes.</p>`,
-    });
+    try {
+      await transporter.sendMail({
+        from: process.env.SMTP_FROM || process.env.SMTP_USER,
+        to: user.email,
+        subject: "Your password reset OTP",
+        text: `Your OTP for password reset is ${otp}. It expires in 5 minutes.`,
+        html: `<p>Your OTP for password reset is <strong>${otp}</strong>.</p><p>It expires in 5 minutes.</p>`,
+      });
+    } catch (mailError) {
+      return res.status(500).json({
+        message: `Failed to send OTP email: ${mailError.message}`,
+      });
+    }
 
     return res.status(200).json({
       message: "OTP sent to email",
