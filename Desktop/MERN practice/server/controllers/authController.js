@@ -11,11 +11,17 @@ const createTransporter = () => {
     SMTP_PASS,
     SMTP_SECURE,
     SMTP_SERVICE,
+    EMAIL_USER,
+    EMAIL_PASS,
+    EMAIL_SERVICE,
   } = process.env;
 
-  const useGmailService = SMTP_SERVICE === "gmail" || SMTP_HOST === "smtp.gmail.com";
+  const user = SMTP_USER || EMAIL_USER;
+  const pass = SMTP_PASS || EMAIL_PASS;
+  const serviceName = SMTP_SERVICE || EMAIL_SERVICE;
+  const useGmailService = serviceName === "gmail" || SMTP_HOST === "smtp.gmail.com" || (!SMTP_HOST && !SMTP_PORT && user && pass);
 
-  if (!SMTP_USER || !SMTP_PASS) {
+  if (!user || !pass) {
     return null;
   }
 
@@ -23,14 +29,14 @@ const createTransporter = () => {
     return null;
   }
 
-  const port = Number(SMTP_PORT);
+  const port = Number(SMTP_PORT || 587);
   const secure = SMTP_SECURE === "true" || port === 465;
 
   const transporterConfig = {
     family: 4,
     auth: {
-      user: SMTP_USER,
-      pass: SMTP_PASS,
+      user,
+      pass,
     },
     tls: {
       rejectUnauthorized: false,
