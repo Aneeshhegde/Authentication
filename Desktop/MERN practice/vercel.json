@@ -1,0 +1,10 @@
+{
+  "buildCommand": "cd \"Desktop/MERN practice/client/vite-project\" && npm install && npm run build",
+  "outputDirectory": "Desktop/MERN practice/client/vite-project/dist",
+  "rewrites": [
+    {
+      "source": "/(.*)",
+      "destination": "/index.html"
+    }
+  ]
+}
